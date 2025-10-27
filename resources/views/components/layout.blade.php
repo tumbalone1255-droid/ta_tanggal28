@@ -209,10 +209,10 @@
                     <span class="hide-menu">Analisis Stok</span>
                   </a>
                 </li>
-                <li class="sidebar-item {{ request()->is('purchase-orders*') ? 'active' : '' }}">
-                  <a href="{{ route('purchase-orders.index') }}" class="sidebar-link">
-                    <i class="mdi mdi-file-document-box"></i>
-                    <span class="hide-menu">Purchase Order</span>
+                <li class="sidebar-item {{ request()->is('purchase-request*') ? 'active' : '' }}">
+                  <a href="{{ route('purchase-request.index') }}" class="sidebar-link">
+                    <i class="mdi mdi-file-document-edit"></i>
+                    <span class="hide-menu">Purchase Request</span>
                   </a>
                 </li>
               </ul>

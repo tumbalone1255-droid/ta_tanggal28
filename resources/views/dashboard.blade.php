@@ -116,28 +116,5 @@
     </div>
   </div>
 
-  <!-- Kartu: Purchase Order -->
-  @if (auth()->user()->role === 'supervisor' || auth()->user()->role === 'admin')
-  <div class="row">
-    <div class="col-md-12">
-      <a href="{{ route('purchase-orders.index') }}">
-        <div class="card card-hover">
-          <div class="box bg-warning">
-            <div class="row align-items-center">
-              <div class="col-md-10">
-                <h2 class="fw-bold text-white">Manajemen Purchase Order</h2>
-                <h6 class="text-white fw-normal">Buat dan pantau PO ke supplier</h6>
-              </div>
-              <div class="col-md-2">
-                <h1 class="text-white float-end">
-                  <i class="mdi mdi-file-document-edit" style="font-size: 80px;"></i>
-                </h1>
-              </div>
-            </div>
-          </div>
-        </div>
-      </a>
-    </div>
-  </div>
-  @endif
+
 </x-layout>

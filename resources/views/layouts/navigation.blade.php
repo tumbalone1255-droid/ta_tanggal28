@@ -18,8 +18,14 @@
 
                     @auth
                         @if (auth()->user()->role === 'supervisor' || auth()->user()->role === 'admin')
-                            <x-nav-link :href="route('purchase-orders.index')" :active="request()->routeIs('purchase-orders.*')">
-                                {{ __('Purchase Order') }}
+                            <!-- POS -->
+                            <x-nav-link :href="route('pos.index')" :active="request()->routeIs('pos.*')">
+                                {{ __('Point of Sale') }}
+                            </x-nav-link>
+
+                            <!-- Inventory -->
+                            <x-nav-link :href="route('inventory.index')" :active="request()->routeIs('inventory.*')">
+                                {{ __('Inventory') }}
                             </x-nav-link>
 
                             <x-nav-link :href="route('inventory.stock-movement.index')" :active="request()->routeIs('inventory.stock-movement.*')">
@@ -83,8 +89,14 @@
 
             @auth
                 @if (auth()->user()->role === 'supervisor' || auth()->user()->role === 'admin')
-                    <x-responsive-nav-link :href="route('purchase-orders.index')" :active="request()->routeIs('purchase-orders.*')">
-                        {{ __('Purchase Order') }}
+                    <!-- POS -->
+                    <x-responsive-nav-link :href="route('pos.index')" :active="request()->routeIs('pos.*')">
+                        {{ __('Point of Sale') }}
+                    </x-responsive-nav-link>
+
+                    <!-- Inventory -->
+                    <x-responsive-nav-link :href="route('inventory.index')" :active="request()->routeIs('inventory.*')">
+                        {{ __('Inventory') }}
                     </x-responsive-nav-link>
 
                     <x-responsive-nav-link :href="route('inventory.stock-movement.index')" :active="request()->routeIs('inventory.stock-movement.*')">

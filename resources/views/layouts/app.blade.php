@@ -47,27 +47,6 @@
         @auth
             {{-- Include existing navigation (Tailwind-based) --}}
             @include('layouts.navigation')
-            {{-- Tambahkan navigation khusus untuk halaman berbasis Bootstrap (modul procurement) --}}
-            @hasSection('use_bootstrap')
-                <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom mb-3">
-                    <div class="container">
-                        <a class="navbar-brand" href="{{ route('procurement.index') }}">Dashboard Pengadaan</a>
-                        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarProcurement" aria-controls="navbarProcurement" aria-expanded="false" aria-label="Toggle navigation">
-                            <span class="navbar-toggler-icon"></span>
-                        </button>
-                        <div class="collapse navbar-collapse" id="navbarProcurement">
-                            <ul class="navbar-nav me-auto">
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('procurement.index') }}">Dashboard</a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link" href="{{ route('purchase-requests.create') }}">Buat PR</a>
-                                </li>
-                            </ul>
-                        </div>
-                    </div>
-                </nav>
-            @endif
         @endauth
 
         {{-- ====== Page Heading (opsional) ====== --}}
@@ -119,5 +98,8 @@
 
     {{-- Slot tambahan script per halaman --}}
     @stack('scripts')
+    
+    {{-- Floating Action Menu --}}
+    @include('components.floating-action-menu')
 </body>
 </html>

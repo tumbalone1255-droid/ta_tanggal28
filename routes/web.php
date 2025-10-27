@@ -12,7 +12,7 @@ use App\Http\Controllers\TransactionController;
 use App\Http\Controllers\PaymentMethodController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\UserController;
-use App\Http\Controllers\PurchaseOrderController;
+
 use App\Http\Controllers\Auth\RegisteredUserController;
 use App\Http\Controllers\Auth\AuthenticatedSessionController;
 
@@ -25,10 +25,7 @@ use Illuminate\Support\Facades\Auth;
 use App\Http\Middleware\IsAdmin;
 use App\Http\Middleware\IsSupervisor;
 
-use App\Http\Controllers\PurchaseRequestController;
-use App\Http\Controllers\GoodsReceiptController;
-use App\Http\Controllers\InvoiceController;
-use App\Http\Controllers\ProcurementController;
+// Procurement-related controllers removed
 use App\Http\Controllers\StockMovementController;
 
 
@@ -45,56 +42,13 @@ Route::middleware('auth')->group(function () {
             Route::get('/export', [StockMovementController::class, 'export'])->name('export');
         });
     });
-    
-    // Procurement dashboard
-    // Displays a consolidated table for the entire PR–PO–GR–Invoice workflow.
-    Route::get('/procurement', [ProcurementController::class, 'index'])
-        ->name('procurement.index');
-    // Purchase Requests
-    Route::resource('purchase-requests', PurchaseRequestController::class);
-    Route::post('purchase-requests/{purchase_request}/approve', [PurchaseRequestController::class, 'approve'])
-        ->name('purchase-requests.approve');
-    Route::post('purchase-requests/{purchase_request}/reject', [PurchaseRequestController::class, 'reject'])
-        ->name('purchase-requests.reject');
 
-    // Purchase Orders
-    // Use resource with limited actions for create, store, and show
-    Route::resource('purchase-orders', PurchaseOrderController::class)->only(['create', 'store', 'show']);
-    // Validate PO (supplier confirmation)
-    Route::post('purchase-orders/{purchase_order}/validate', [PurchaseOrderController::class, 'validatePO'])
-        ->name('purchase-orders.validate');
+    // Purchase Request Routes removed
 
-        // API: Get products provided by a supplier (used to prefill PO items when supplier is selected)
-        Route::get('purchase-orders/get-items/{supplier}', [PurchaseOrderController::class, 'getItemsBySupplier'])
-            ->name('purchase-orders.get-items');
-
-    // Goods Receipts
-    // Provide custom routes for creating and storing goods receipts tied to a purchase order.
-    Route::get('goods-receipts/{purchaseOrder}/create', [GoodsReceiptController::class, 'create'])
-        ->name('goods-receipts.create');
-    Route::post('goods-receipts/{purchaseOrder}', [GoodsReceiptController::class, 'store'])
-        ->name('goods-receipts.store');
-    Route::resource('goods-receipts', GoodsReceiptController::class)->except(['create', 'store']);
-
-    // Invoices
-    // Provide custom routes for creating and storing invoices tied to a purchase order.
-    Route::get('invoices/{purchaseOrder}/create', [InvoiceController::class, 'create'])
-        ->name('invoices.create');
-    Route::post('invoices/{purchaseOrder}', [InvoiceController::class, 'store'])
-        ->name('invoices.store');
-    Route::resource('invoices', InvoiceController::class)->except(['create', 'store']);
-    Route::post('invoices/{invoice}/mark-paid', [InvoiceController::class, 'markPaid'])
-        ->name('invoices.mark-paid');
-
-    // Inventory Records (Pemeriksaan & Pencatatan)
-    Route::get('inventory-records/{goods_receipt}/create', [\App\Http\Controllers\InventoryRecordController::class, 'create'])
-        ->name('inventory-records.create');
-    Route::post('inventory-records/{goods_receipt}', [\App\Http\Controllers\InventoryRecordController::class, 'store'])
-        ->name('inventory-records.store');
-    Route::resource('inventory-records', \App\Http\Controllers\InventoryRecordController::class)->except(['create', 'store']);
+    // Inventory Records routes removed
 });
 
-Route::delete('purchase-orders/delete-all', [PurchaseOrderController::class, 'deleteAll'])->name('purchase-orders.delete-all');
+// Route for deleting all POs removed
 /*
 |--------------------------------------------------------------------------
 | Web Routes
@@ -239,29 +193,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/{cart}', [CartController::class, 'update']);
     });
 
-    /*
-     * API & PURCHASE ORDERS
-     */
-    Route::get('/api/suppliers/{supplier}/items', [PurchaseOrderController::class, 'getItemsBySupplier'])
-        ->name('po.supplier.items');
-
-    // PURCHASE ORDER – Admin gudang
-    Route::middleware(IsAdmin::class)->group(function () {
-        Route::resource('purchase-orders', PurchaseOrderController::class)->except('destroy');
-        Route::post('purchase-orders/{id}/upload-invoice', [PurchaseOrderController::class, 'uploadInvoice'])->name('purchase-orders.upload-invoice');
-        Route::get('purchase-orders/{id}/pdf', [PurchaseOrderController::class, 'exportPDF'])->name('purchase-orders.pdf');
-    });
-
-    // PURCHASE ORDER – Supervisor
-    Route::middleware(IsSupervisor::class)->group(function () {
-        Route::resource('purchase-orders', PurchaseOrderController::class)->only(['index','show']);
-        Route::post('purchase-orders/{id}/upload-invoice', [PurchaseOrderController::class, 'uploadInvoice'])->name('purchase-orders.upload-invoice');
-        Route::post('purchase-orders/{id}/validate', [PurchaseOrderController::class, 'validatePO'])->name('purchase-orders.validate');
-        Route::get('purchase-orders/{id}/pdf', [PurchaseOrderController::class, 'exportPDF'])->name('purchase-orders.pdf');
-    });
-
-    // Extra route for export PDF (hindari duplikasi dengan resource)
-    Route::get('purchase-orders/{id}/export-pdf', [PurchaseOrderController::class, 'exportPDF'])->name('purchase-orders.export-pdf');
+    // Purchase Order routes removed
 });
 
 // Auth scaffolding

@@ -6,41 +6,27 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up(): void
+    public function up()
     {
         Schema::table('transactions', function (Blueprint $table) {
-            // tambahkan kolom hanya jika belum ada
-            if (!Schema::hasColumn('transactions', 'channel')) {
-                $table->string('channel')->nullable()->after('payment_method_id');
-            }
-            if (!Schema::hasColumn('transactions', 'payment_status')) {
-                $table->string('payment_status')->nullable()->after('status');
-            }
-            if (!Schema::hasColumn('transactions', 'pickup_status')) {
-                $table->string('pickup_status')->nullable()->after('payment_status');
-            }
-            if (!Schema::hasColumn('transactions', 'pickup_code')) {
-                $table->string('pickup_code')->nullable()->after('pickup_status');
-            }
+            $table->enum('channel', ['pos', 'online'])->default('pos')->after('user_id');
+            $table->enum('payment_status', ['unpaid', 'paid', 'canceled'])->default('unpaid')->after('channel');
+            $table->enum('pickup_status', ['waiting', 'ready', 'picked_up', 'canceled'])->default('waiting')->after('payment_status');
+            $table->string('pickup_code', 20)->nullable()->unique()->after('pickup_status');
+            $table->dateTime('pickup_deadline')->nullable()->after('pickup_code');
         });
     }
 
-    public function down(): void
+    public function down()
     {
         Schema::table('transactions', function (Blueprint $table) {
-            // hapus kolom jika ada
-            if (Schema::hasColumn('transactions', 'channel')) {
-                $table->dropColumn('channel');
-            }
-            if (Schema::hasColumn('transactions', 'payment_status')) {
-                $table->dropColumn('payment_status');
-            }
-            if (Schema::hasColumn('transactions', 'pickup_status')) {
-                $table->dropColumn('pickup_status');
-            }
-            if (Schema::hasColumn('transactions', 'pickup_code')) {
-                $table->dropColumn('pickup_code');
-            }
+            $table->dropColumn([
+                'channel',
+                'payment_status',
+                'pickup_status',
+                'pickup_code',
+                'pickup_deadline'
+            ]);
         });
     }
 };
